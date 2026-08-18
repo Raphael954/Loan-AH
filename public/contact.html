@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Contact</title>
+    <meta
+      name="description"
+      content="Contact Loan-AH by WhatsApp or email to discuss borrowing, savings, POS services and account setup."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="section-band page-hero-inner">
+          <div>
+            <p class="eyebrow">Contact us</p>
+            <h1>Speak with the Loan-AH team about your financing needs.</h1>
+            <p class="hero-lede">
+              Whether you want to ask about a personal loan, savings account, POS service or general onboarding, our team is ready to help.
+            </p>
+          </div>
+          <div class="hero-cta-panel">
+            <h3>Contact options</h3>
+            <p>Choose your preferred channel and send your enquiry securely. Your message will be delivered without opening another app.</p>
+            <div class="contact-choice-group">
+              <button type="button" class="choice-button active" data-contact-channel="email">Email</button>
+              <button type="button" class="choice-button" data-contact-channel="whatsapp">WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band contact-page-layout">
+        <div class="content-panel contact-panel">
+          <p class="eyebrow">Send a message</p>
+          <h2>Tell us what you need.</h2>
+          <form id="contact-form" class="contact-form-auth">
+            <label>
+              Full name
+              <input type="text" name="name" id="contact-name" placeholder="Enter your full name" required />
+            </label>
+
+            <label>
+              Phone number
+              <input type="tel" name="phone" id="contact-phone" placeholder="0803 123 4567" />
+            </label>
+
+            <label>
+              Email address
+              <input type="email" name="email" id="contact-email" placeholder="name@example.com" />
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" id="contact-message" rows="5" placeholder="How can we help you today?" required></textarea>
+            </label>
+
+            <button class="button primary" type="submit">Send my enquiry</button>
+            <p class="disclaimer">Your enquiry is recorded securely and delivered to the Loan-AH support team by email.</p>
+          </form>
+        </div>
+
+        <aside class="content-panel support-panel">
+          <p class="eyebrow">Quick support</p>
+          <h3>Need a faster response?</h3>
+          <p>Our team can help with account onboarding, borrowing applications, savings guidance and POS setup.</p>
+          <ul class="support-list">
+            <li>Borrowing and lending enquiries</li>
+            <li>Savings account guidance</li>
+            <li>Agent and POS onboarding</li>
+            <li>General partnership discussions</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Reach the Loan-AH support team directly from this form.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

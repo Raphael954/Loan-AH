@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Savings</title>
+    <meta
+      name="description"
+      content="Discover Loan-AH savings plans with transparent projected returns, flexible access and goal-based money management."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="section-band page-hero-inner">
+          <div>
+            <p class="eyebrow">Savings</p>
+            <h1>Build discipline with smart, goal-based saving.</h1>
+            <p class="hero-lede">
+              Choose a savings plan that matches how you spend, how you invest and how quickly you want to reach your financial target.
+            </p>
+          </div>
+          <div class="hero-cta-panel">
+            <h3>Estimate your return</h3>
+            <p>See the projected gross interest, platform margin and estimated customer value before you commit.</p>
+            <a class="button primary" href="auth.html">Create account</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band">
+        <div class="plan-tabs page-plan-tabs">
+          <div class="tab-list" role="tablist" aria-label="Savings plans">
+            <button class="tab-button active" type="button" role="tab" data-plan="flex" aria-selected="true">Flexible</button>
+            <button class="tab-button" type="button" role="tab" data-plan="locked" aria-selected="false">Locked</button>
+            <button class="tab-button" type="button" role="tab" data-plan="target" aria-selected="false">Target</button>
+          </div>
+
+          <article class="tab-panel active" data-panel="flex">
+            <h3>Flexible Savings</h3>
+            <p>Suitable for customers who want regular access to funds while still earning a competitive projected return.</p>
+            <ul>
+              <li>Low lock-in constraints</li>
+              <li>Projected yield shown before commitment</li>
+              <li>Easy access to account updates</li>
+            </ul>
+          </article>
+
+          <article class="tab-panel" data-panel="locked">
+            <h3>Locked Savings</h3>
+            <p>Ideal for longer-term deposit planning when you can commit for a defined term in exchange for higher projected returns.</p>
+            <ul>
+              <li>Terms from 3 to 18 months</li>
+              <li>Higher projected yield based on duration</li>
+              <li>Clear maturity expectations</li>
+            </ul>
+          </article>
+
+          <article class="tab-panel" data-panel="target">
+            <h3>Target Savings</h3>
+            <p>Best for goal-oriented savers building toward rent, school fees, inventory, or personal milestones.</p>
+            <ul>
+              <li>Track deposit milestones</li>
+              <li>Set saving goals with timeline visibility</li>
+              <li>Monitor projected value against goal</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-band split-section">
+        <div class="content-panel">
+          <p class="eyebrow">Savings calculator</p>
+          <h2>See the numbers before you commit funds.</h2>
+          <p>
+            Our calculator estimates gross interest, margin and your projected customer value for the selected term and deposit amount.
+          </p>
+        </div>
+
+        <div class="content-panel estimator-shell secondary-estimator">
+          <div class="estimator-header">
+            <p class="eyebrow">Projection</p>
+            <h2>Estimated outcome</h2>
+          </div>
+
+          <label for="save-amount-page">
+            Deposit amount
+            <output id="save-amount-page-output" for="save-amount-page">₦500,000</output>
+          </label>
+          <input id="save-amount-page" type="range" min="20000" max="5000000" step="20000" value="500000" />
+
+          <label for="save-duration-page">
+            Savings term
+            <output id="save-duration-page-output" for="save-duration-page">6 months</output>
+          </label>
+          <input id="save-duration-page" type="range" min="1" max="18" step="1" value="6" />
+
+          <div class="result-grid">
+            <div>
+              <span>Gross interest</span>
+              <strong id="save-gross-page">₦35,000</strong>
+            </div>
+            <div>
+              <span>Margin</span>
+              <strong id="save-margin-page">₦3,500</strong>
+            </div>
+            <div>
+              <span>Projected value</span>
+              <strong id="save-net-page">₦531,500</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Disciplined savings solutions built for long-term progress.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

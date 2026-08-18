@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Register & Login</title>
+    <meta
+      name="description"
+      content="Register for a Loan-AH account or log in to manage your borrowing, savings and platform access."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section section-band auth-layout">
+        <div class="auth-panel auth-panel-form active" id="register-panel">
+          <p class="eyebrow">Register</p>
+          <h1>Create your account</h1>
+          <form id="register-form" class="auth-form">
+            <label>
+              Full Name
+              <input type="text" name="fullName" id="register-full-name" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              Username
+              <input type="text" name="username" id="register-username" placeholder="janedoe" required />
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" name="phoneNumber" id="register-phone" placeholder="0803 123 4567" required />
+            </label>
+            <label>
+              Email Address
+              <input type="email" name="emailAddress" id="register-email" placeholder="jane@example.com" required />
+            </label>
+            <label>
+              Date of Birth
+              <input type="date" name="dateOfBirth" id="register-dob" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" id="register-password" placeholder="Minimum 8 characters" required />
+            </label>
+            <label class="password-toggle">
+              <input type="checkbox" data-password-toggle="register-password" />
+              <span>Show password</span>
+            </label>
+            <button class="button primary" type="submit">Register</button>
+          </form>
+        </div>
+
+        <div class="auth-panel auth-panel-form" id="login-panel">
+          <p class="eyebrow">Login</p>
+          <h1>Welcome back</h1>
+          <form id="login-form" class="auth-form">
+            <label>
+              Full Name or Phone Number
+              <input type="text" name="identifier" id="login-identifier" placeholder="Jane Doe or 08031234567" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" id="login-password" placeholder="Enter your password" required />
+            </label>
+            <label class="password-toggle">
+              <input type="checkbox" data-password-toggle="login-password" />
+              <span>Show password</span>
+            </label>
+            <button class="button primary" type="submit">Login</button>
+          </form>
+        </div>
+
+        <aside class="auth-panel auth-panel-meta">
+          <div class="toggle-pills" aria-label="Authentication toggle">
+            <button type="button" class="auth-toggle active" data-auth="register">Register</button>
+            <button type="button" class="auth-toggle" data-auth="login">Login</button>
+          </div>
+          <h2>Access the Loan-AH platform.</h2>
+          <p>Open an account to apply for borrowing, track savings plans and operate with confidence.</p>
+          <ul>
+            <li>Secure account setup</li>
+            <li>Transparent financial dashboards</li>
+            <li>Simple onboarding for customer and agent accounts</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Welcome to your new finance account access point.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

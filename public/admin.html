@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Admin</title>
+    <meta
+      name="description"
+      content="Loan-AH administrator dashboard for platform users and contact enquiries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main class="section admin-shell">
+      <section class="admin-panel">
+        <p class="eyebrow">Administrator</p>
+        <h1>Platform overview</h1>
+        <p>Manage account access and review customer enquiries from a single admin view.</p>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Users</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="admin-data-table" hidden>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Access Level</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Contact messages</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Channel</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody id="admin-contact-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Secure operations for staff and administrators.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

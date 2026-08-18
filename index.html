@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Borrow and Save in Naira</title>
+    <meta
+      name="description"
+      content="Loan-AH is a frontend prototype for private lending and interest-bearing savings in Nigerian Naira."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="#borrow">Borrow</a>
+        <a href="#save">Save</a>
+        <a href="#pos">POS</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#contact">Request access</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Naira lending and savings prototype</p>
+          <h1>Borrow responsibly. Save with transparent projected returns.</h1>
+          <p class="hero-lede">
+            Loan-AH presents a professional frontend sample for private loans, structured
+            savings, interest projections, and owner-managed service margins.
+          </p>
+
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#estimate">Estimate now</a>
+            <a class="button secondary" href="#dashboard">View sample dashboard</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Prototype highlights">
+            <span>₦-based estimates</span>
+            <span>Frontend only</span>
+            <span>Professional sample data</span>
+          </div>
+        </div>
+
+        <section class="estimator-shell" id="estimate" aria-labelledby="estimator-title">
+          <div class="estimator-header">
+            <p class="eyebrow">Estimate desk</p>
+            <h2 id="estimator-title">Preview your numbers</h2>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Calculator type">
+            <button class="mode-button active" type="button" role="tab" data-mode="loan" aria-selected="true">
+              Loan
+            </button>
+            <button class="mode-button" type="button" role="tab" data-mode="savings" aria-selected="false">
+              Savings
+            </button>
+          </div>
+
+          <form class="calculator active" id="loan-calculator" data-calculator="loan">
+            <label for="loan-amount">
+              Loan amount
+              <output id="loan-amount-output" for="loan-amount">₦350,000</output>
+            </label>
+            <input id="loan-amount" type="range" min="50000" max="2000000" step="50000" value="350000" />
+
+            <label for="loan-duration">
+              Duration
+              <output id="loan-duration-output" for="loan-duration">4 months</output>
+            </label>
+            <input id="loan-duration" type="range" min="1" max="12" step="1" value="4" />
+
+            <div class="result-grid">
+              <div>
+                <span>Estimated repayment</span>
+                <strong id="loan-total">₦400,400</strong>
+              </div>
+              <div>
+                <span>Service charge</span>
+                <strong id="loan-service">₦8,750</strong>
+              </div>
+              <div>
+                <span>Monthly estimate</span>
+                <strong id="loan-monthly">₦100,100</strong>
+              </div>
+            </div>
+
+            <p class="disclaimer">Loan approval is subject to review. Figures shown are sample estimates.</p>
+          </form>
+
+          <form class="calculator" id="savings-calculator" data-calculator="savings">
+            <label for="save-amount">
+              Savings deposit
+              <output id="save-amount-output" for="save-amount">₦500,000</output>
+            </label>
+            <input id="save-amount" type="range" min="20000" max="5000000" step="20000" value="500000" />
+
+            <label for="save-duration">
+              Term
+              <output id="save-duration-output" for="save-duration">6 months</output>
+            </label>
+            <input id="save-duration" type="range" min="1" max="18" step="1" value="6" />
+
+            <div class="result-grid">
+              <div>
+                <span>Gross interest</span>
+                <strong id="save-gross">₦35,000</strong>
+              </div>
+              <div>
+                <span>Loan-AH margin</span>
+                <strong id="save-margin">₦3,500</strong>
+              </div>
+              <div>
+                <span>Customer receives</span>
+                <strong id="save-net">₦531,500</strong>
+              </div>
+            </div>
+
+            <p class="disclaimer">Projected returns are estimates and may change after account review.</p>
+          </form>
+        </section>
+      </section>
+
+      <section class="section intro-strip" aria-label="Service overview">
+        <div>
+          <span class="stat-value">₦2m</span>
+          <span class="stat-label">Sample maximum loan</span>
+        </div>
+        <div>
+          <span class="stat-value">14%</span>
+          <span class="stat-label">Sample annual savings yield</span>
+        </div>
+        <div>
+          <span class="stat-value">10%</span>
+          <span class="stat-label">Sample margin on interest</span>
+        </div>
+        <div>
+          <span class="stat-value">24h</span>
+          <span class="stat-label">Indicative review window</span>
+        </div>
+      </section>
+
+      <section class="section product-grid" id="borrow">
+        <div class="section-heading">
+          <p class="eyebrow">Borrow</p>
+          <h2>Loan products shaped for short-term liquidity.</h2>
+          <p>
+            The borrowing experience presents clear repayment expectations before a customer
+            submits a request for review.
+          </p>
+        </div>
+
+        <article class="product-card">
+          <span class="product-kicker">Fast access</span>
+          <h3>Quick Float</h3>
+          <p>For urgent personal needs with a short review cycle and a clear repayment window.</p>
+          <dl>
+            <div>
+              <dt>Sample range</dt>
+              <dd>₦50,000 - ₦500,000</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>1 - 4 months</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="product-card highlighted">
+          <span class="product-kicker">Most balanced</span>
+          <h3>Working Capital</h3>
+          <p>For market traders and small operators who need structured cash support.</p>
+          <dl>
+            <div>
+              <dt>Sample range</dt>
+              <dd>₦200,000 - ₦2,000,000</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>3 - 12 months</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="product-card">
+          <span class="product-kicker">Predictable</span>
+          <h3>Salary Bridge</h3>
+          <p>For customers who prefer fixed monthly repayment estimates before approval.</p>
+          <dl>
+            <div>
+              <dt>Sample range</dt>
+              <dd>₦75,000 - ₦750,000</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>1 - 6 months</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="section split-section" id="save">
+        <div class="section-heading align-start">
+          <p class="eyebrow">Save</p>
+          <h2>Savings plans with visible interest and margin breakdowns.</h2>
+          <p>
+            Customers see the projected gross interest, the Loan-AH margin, and their
+            estimated final value before choosing a savings plan.
+          </p>
+        </div>
+
+        <div class="plan-tabs">
+          <div class="tab-list" role="tablist" aria-label="Savings plans">
+            <button class="tab-button active" type="button" role="tab" data-plan="flex" aria-selected="true">
+              Flexible
+            </button>
+            <button class="tab-button" type="button" role="tab" data-plan="locked" aria-selected="false">
+              Locked
+            </button>
+            <button class="tab-button" type="button" role="tab" data-plan="target" aria-selected="false">
+              Target
+            </button>
+          </div>
+
+          <article class="tab-panel active" data-panel="flex">
+            <h3>Flexible Savings</h3>
+            <p>Designed for customers who want access to their money while still seeing modest projected returns.</p>
+            <ul>
+              <li>No sample lock-in period</li>
+              <li>Projected yield displayed before deposit</li>
+              <li>Transparent platform margin</li>
+            </ul>
+          </article>
+
+          <article class="tab-panel" data-panel="locked">
+            <h3>Locked Savings</h3>
+            <p>Designed for customers who can commit funds for a defined term in exchange for a higher estimate.</p>
+            <ul>
+              <li>Terms from 3 to 18 months</li>
+              <li>Projected maturity value shown upfront</li>
+              <li>Withdrawal rules presented before confirmation</li>
+            </ul>
+          </article>
+
+          <article class="tab-panel" data-panel="target">
+            <h3>Target Savings</h3>
+            <p>Designed for customers saving toward rent, school fees, stock purchases, or business expansion.</p>
+            <ul>
+              <li>Goal amount and deadline tracking</li>
+              <li>Progress timeline with Naira milestones</li>
+              <li>Interest estimates tied to plan duration</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section pos-section" id="pos">
+        <div class="section-heading">
+          <p class="eyebrow">Agent banking POS</p>
+          <h2>Serve customers with everyday cash and transfer services.</h2>
+          <p>
+            A Loan-AH POS workspace for approved agents to record withdrawals, deposits,
+            transfers, airtime, data, and customer balance enquiries from one place.
+          </p>
+        </div>
+
+        <div class="pos-layout">
+          <div class="pos-terminal">
+            <div class="pos-terminal-head">
+              <div>
+                <span class="product-kicker">Agent terminal</span>
+                <h3>Loan-AH POS</h3>
+                <small>Agent ID: LAH-00482</small>
+              </div>
+              <span class="pos-online"><i></i> Online</span>
+            </div>
+
+            <div class="pos-balance">
+              <span>Available agent balance</span>
+              <strong id="pos-balance">₦185,000</strong>
+              <small>Cash and electronic settlement balance</small>
+            </div>
+
+            <div class="pos-service-grid" role="tablist" aria-label="POS services">
+              <button class="pos-service active" type="button" data-pos-service="withdrawal" aria-selected="true"><span>↙</span>Withdrawal</button>
+              <button class="pos-service" type="button" data-pos-service="deposit" aria-selected="false"><span>↗</span>Deposit</button>
+              <button class="pos-service" type="button" data-pos-service="transfer" aria-selected="false"><span>⇄</span>Transfer</button>
+              <button class="pos-service" type="button" data-pos-service="airtime" aria-selected="false"><span>⌁</span>Airtime</button>
+              <button class="pos-service" type="button" data-pos-service="data" aria-selected="false"><span>▦</span>Data</button>
+              <button class="pos-service" type="button" data-pos-service="balance" aria-selected="false"><span>₦</span>Balance</button>
+            </div>
+
+            <form class="pos-form" id="pos-form">
+              <div class="pos-form-heading">
+                <div>
+                  <span class="eyebrow" id="pos-form-kicker">Cash withdrawal</span>
+                  <h3 id="pos-form-title">Withdraw cash</h3>
+                </div>
+                <span class="pos-step">1 of 1</span>
+              </div>
+
+              <label for="pos-customer">Customer phone number</label>
+              <input id="pos-customer" type="tel" inputmode="numeric" placeholder="0803 123 4567" maxlength="11" />
+
+              <label for="pos-amount">Amount</label>
+              <div class="pos-amount-wrap">
+                <span>₦</span>
+                <input id="pos-amount" type="number" min="100" step="100" placeholder="20,000" />
+              </div>
+
+              <label for="pos-network" id="pos-network-label">Network / bank</label>
+              <select id="pos-network">
+                <option value="">Select network or bank</option>
+                <option>OPay</option>
+                <option>Moniepoint</option>
+                <option>Palmpay</option>
+                <option>FirstBank</option>
+                <option>GTBank</option>
+                <option>Access Bank</option>
+              </select>
+
+              <button class="button primary" id="pos-submit" type="submit">Continue withdrawal</button>
+              <p class="disclaimer" id="pos-note">Demo mode: no real funds are moved. A real implementation would connect to a licensed payment processor.</p>
+            </form>
+          </div>
+
+          <aside class="pos-side-panel">
+            <div class="pos-agent-card">
+              <div class="pos-agent-top">
+                <div>
+                  <span>Agent today</span>
+                  <strong id="pos-today-total">₦94,500</strong>
+                </div>
+                <span class="pos-growth">+8.4%</span>
+              </div>
+              <div class="pos-mini-grid">
+                <div><span>Transactions</span><strong id="pos-tx-count">18</strong></div>
+                <div><span>Commission</span><strong id="pos-commission">₦3,120</strong></div>
+              </div>
+            </div>
+
+            <div class="pos-history-card">
+              <div class="pos-card-heading">
+                <div>
+                  <span class="eyebrow">Recent activity</span>
+                  <h3>POS transactions</h3>
+                </div>
+                <button class="text-button" id="pos-clear-history" type="button">Clear demo</button>
+              </div>
+              <div class="pos-history" id="pos-history" aria-live="polite">
+                <div class="pos-history-row">
+                  <span class="status-dot debit"></span>
+                  <div><strong>Withdrawal</strong><small>0803•••4567 · 2 mins ago</small></div>
+                  <b>₦20,000</b>
+                </div>
+                <div class="pos-history-row">
+                  <span class="status-dot credit"></span>
+                  <div><strong>Deposit</strong><small>0816•••9912 · 18 mins ago</small></div>
+                  <b>₦50,000</b>
+                </div>
+                <div class="pos-history-row">
+                  <span class="status-dot credit"></span>
+                  <div><strong>Transfer</strong><small>0902•••8821 · 42 mins ago</small></div>
+                  <b>₦24,500</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="pos-security-note">
+              <strong>Agent controls</strong>
+              <span>PIN confirmation, transaction limits, settlement and receipts should be enforced by the backend in production.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section dashboard-section" id="dashboard">
+        <div class="section-heading">
+          <p class="eyebrow">Product preview</p>
+          <h2>A dashboard that keeps money movement clear.</h2>
+          <p>
+            The sample dashboard uses practical finance surfaces: balances, active requests,
+            returns, margin share, and transaction history.
+          </p>
+        </div>
+
+        <div class="dashboard-layout">
+          <figure class="dashboard-asset">
+            <img src="assets/loan-ah-dashboard.png" alt="Loan-AH dashboard mockup with Naira balances and transactions" />
+          </figure>
+
+          <div class="activity-panel">
+            <div class="activity-summary">
+              <div>
+                <span>Available savings</span>
+                <strong>₦1,240,000</strong>
+              </div>
+              <div>
+                <span>Active loan</span>
+                <strong>₦420,000</strong>
+              </div>
+            </div>
+
+            <div class="transaction-list" aria-label="Recent transactions">
+              <div class="transaction-row">
+                <span class="status-dot credit"></span>
+                <div>
+                  <strong>Savings deposit</strong>
+                  <small>Goal Vault - 12 Aug</small>
+                </div>
+                <span>+₦150,000</span>
+              </div>
+              <div class="transaction-row">
+                <span class="status-dot debit"></span>
+                <div>
+                  <strong>Loan repayment</strong>
+                  <small>Working Capital - 10 Aug</small>
+                </div>
+                <span>-₦98,400</span>
+              </div>
+              <div class="transaction-row">
+                <span class="status-dot credit"></span>
+                <div>
+                  <strong>Interest credited</strong>
+                  <small>Locked Savings - 01 Aug</small>
+                </div>
+                <span>+₦31,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process-section">
+        <div class="section-heading">
+          <p class="eyebrow">Eligibility</p>
+          <h2>A measured review flow for safer lending.</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <h3>Submit request</h3>
+            <p>Customer provides loan purpose, requested amount, duration, and repayment preference.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Review profile</h3>
+            <p>The owner reviews identity, affordability, relationship history, and available documentation.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Confirm terms</h3>
+            <p>Final repayment, savings yield, and margin details are confirmed before any agreement.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section trust-section" aria-label="Trust and security">
+        <div class="trust-copy">
+          <p class="eyebrow">Trust notes</p>
+          <h2>Legitimate presentation for a frontend-only sample.</h2>
+          <p>
+            The prototype separates estimates from final decisions, uses plain financial
+            language, and keeps risk notes visible across the borrowing and savings flow.
+          </p>
+        </div>
+
+        <div class="trust-list">
+          <article>
+            <h3>Transparent estimates</h3>
+            <p>Interest, repayments, and margin amounts are shown as separate values.</p>
+          </article>
+          <article>
+            <h3>Approval boundaries</h3>
+            <p>Loan requests remain subject to owner review and customer confirmation.</p>
+          </article>
+          <article>
+            <h3>Sample-only interface</h3>
+            <p>No funds move through this frontend prototype and no personal data is stored.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Is Loan-AH processing real loan applications?</summary>
+            <p>No. This is a frontend prototype that demonstrates the visual design and sample user experience.</p>
+          </details>
+          <details>
+            <summary>Are the interest figures guaranteed?</summary>
+            <p>No. Projected returns are estimates and would require formal review before any real arrangement.</p>
+          </details>
+          <details>
+            <summary>Why is there a Loan-AH margin on savings interest?</summary>
+            <p>The margin represents the owner-managed share of generated interest after gross interest is calculated.</p>
+          </details>
+          <details>
+            <summary>Does the prototype store customer information?</summary>
+            <p>No. The current frontend does not submit forms, store personal details, or connect to a database.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div>
+          <p class="eyebrow">Request access</p>
+          <h2>Present Loan-AH as a credible private finance experience.</h2>
+          <p>
+            This sample can later be connected to authentication, customer records, loan
+            review workflows, and payment infrastructure.
+          </p>
+        </div>
+
+        <form class="contact-form">
+          <label for="full-name">Full name</label>
+          <input id="full-name" type="text" placeholder="Enter full name" />
+
+          <label for="interest-type">Interest</label>
+          <select id="interest-type">
+            <option>Borrowing</option>
+            <option>Savings</option>
+            <option>Borrowing and savings</option>
+          </select>
+
+          <label for="request-note">Request note</label>
+          <textarea id="request-note" rows="4" placeholder="Briefly describe the request"></textarea>
+
+          <button class="button primary" type="button">Submit sample request</button>
+          <p class="disclaimer">Demo only. This form does not submit information.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Frontend prototype for Naira lending, savings, and agent banking services.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

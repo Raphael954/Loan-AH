@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | Naira Lending, Savings & Agent Banking</title>
+    <meta
+      name="description"
+      content="Loan-AH helps individuals and businesses access transparent borrowing, goal-based savings and agent banking tools through a secure Naira platform."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Structured finance for everyday growth</p>
+          <h1>Borrow with confidence. Save with clarity.</h1>
+          <p class="hero-lede">
+            Loan-AH helps individuals and businesses access transparent borrowing, disciplined savings,
+            and practical agent banking services designed around everyday Naira decisions.
+          </p>
+
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="borrow.html">Apply for funding</a>
+            <a class="button secondary" href="savings.html">Explore savings plans</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Company highlights">
+            <span>Transparent estimates</span>
+            <span>Real Naira planning</span>
+            <span>Trusted service flow</span>
+          </div>
+        </div>
+
+        <section class="estimator-shell" aria-labelledby="estimator-title">
+          <div class="estimator-header">
+            <p class="eyebrow">Estimate desk</p>
+            <h2 id="estimator-title">Plan your numbers</h2>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Calculator type">
+            <button class="mode-button active" type="button" role="tab" data-mode="loan" aria-selected="true">
+              Loan
+            </button>
+            <button class="mode-button" type="button" role="tab" data-mode="savings" aria-selected="false">
+              Savings
+            </button>
+          </div>
+
+          <form class="calculator active" id="loan-calculator" data-calculator="loan">
+            <label for="loan-amount">
+              Loan amount
+              <output id="loan-amount-output" for="loan-amount">₦350,000</output>
+            </label>
+            <input id="loan-amount" type="range" min="50000" max="2000000" step="50000" value="350000" />
+
+            <label for="loan-duration">
+              Duration
+              <output id="loan-duration-output" for="loan-duration">4 months</output>
+            </label>
+            <input id="loan-duration" type="range" min="1" max="12" step="1" value="4" />
+
+            <div class="result-grid">
+              <div>
+                <span>Estimated repayment</span>
+                <strong id="loan-total">₦400,400</strong>
+              </div>
+              <div>
+                <span>Service charge</span>
+                <strong id="loan-service">₦8,750</strong>
+              </div>
+              <div>
+                <span>Monthly estimate</span>
+                <strong id="loan-monthly">₦100,100</strong>
+              </div>
+            </div>
+
+            <p class="disclaimer">Figures are calculated from your selected amount and term. Final terms follow account review.</p>
+          </form>
+
+          <form class="calculator" id="savings-calculator" data-calculator="savings">
+            <label for="save-amount">
+              Savings deposit
+              <output id="save-amount-output" for="save-amount">₦500,000</output>
+            </label>
+            <input id="save-amount" type="range" min="20000" max="5000000" step="20000" value="500000" />
+
+            <label for="save-duration">
+              Term
+              <output id="save-duration-output" for="save-duration">6 months</output>
+            </label>
+            <input id="save-duration" type="range" min="1" max="18" step="1" value="6" />
+
+            <div class="result-grid">
+              <div>
+                <span>Gross interest</span>
+                <strong id="save-gross">₦35,000</strong>
+              </div>
+              <div>
+                <span>Loan-AH margin</span>
+                <strong id="save-margin">₦3,500</strong>
+              </div>
+              <div>
+                <span>Customer receives</span>
+                <strong id="save-net">₦531,500</strong>
+              </div>
+            </div>
+
+            <p class="disclaimer">Projected returns are estimate-based and may vary with review outcomes.</p>
+          </form>
+        </section>
+      </section>
+
+      <section class="section intro-strip" aria-label="Highlights">
+        <div>
+          <span class="stat-value">₦2m</span>
+          <span class="stat-label">Maximum borrowing estimate</span>
+        </div>
+        <div>
+          <span class="stat-value">14%</span>
+          <span class="stat-label">Projected annual savings yield</span>
+        </div>
+        <div>
+          <span class="stat-value">10%</span>
+          <span class="stat-label">Platform margin on interest</span>
+        </div>
+        <div>
+          <span class="stat-value">24h</span>
+          <span class="stat-label">Initial review window</span>
+        </div>
+      </section>
+
+      <section class="section product-grid" id="borrow">
+        <div class="section-heading">
+          <p class="eyebrow">Core services</p>
+          <h2>Finance products built around transparent risk and reward.</h2>
+          <p>
+            Whether you need short-term working capital or a disciplined savings plan, our products aim to make the cost, term and expected outcome clear from the start.
+          </p>
+        </div>
+
+        <article class="product-card">
+          <span class="product-kicker">Fast access</span>
+          <h3>Quick Float</h3>
+          <p>Short-term personal financing designed for urgent needs and predictable repayment windows.</p>
+          <dl>
+            <div>
+              <dt>Available range</dt>
+              <dd>₦50,000 - ₦500,000</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>1 - 4 months</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="product-card highlighted">
+          <span class="product-kicker">Most balanced</span>
+          <h3>Working Capital</h3>
+          <p>Growth-oriented lending for traders and businesses seeking cash flow support.</p>
+          <dl>
+            <div>
+              <dt>Available range</dt>
+              <dd>₦200,000 - ₦2,000,000</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>3 - 12 months</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="product-card">
+          <span class="product-kicker">Goal-driven</span>
+          <h3>Target Savings</h3>
+          <p>Structured saving for rent, education, inventory, or major life commitments.</p>
+          <dl>
+            <div>
+              <dt>Frequency</dt>
+              <dd>Flexible or monthly</dd>
+            </div>
+            <div>
+              <dt>Goal</dt>
+              <dd>Progress tracking</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="section dashboard-section" id="dashboard">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2>One dashboard for balances, goals and repayment movement.</h2>
+          <p>
+            Our product experience keeps Naira balances, running savings, and repayment activity within a single clear view.
+          </p>
+        </div>
+
+        <div class="dashboard-layout">
+          <figure class="dashboard-asset dashboard-summary-visual">
+            <div class="dashboard-summary-top">
+              <div>
+                <span class="eyebrow">Account overview</span>
+                <h3>Your Loan-AH account at a glance</h3>
+              </div>
+              <span class="account-status">Account active</span>
+            </div>
+
+            <div class="dashboard-balance-grid">
+              <div>
+                <span>Available savings</span>
+                <strong>₦1,240,000</strong>
+              </div>
+              <div>
+                <span>Active loan</span>
+                <strong>₦420,000</strong>
+              </div>
+              <div>
+                <span>Interest earned</span>
+                <strong>₦86,300</strong>
+              </div>
+            </div>
+
+            <div class="dashboard-progress">
+              <div class="dashboard-summary-top">
+                <strong>Savings goal progress</strong>
+                <span>72%</span>
+              </div>
+              <div class="progress-track"><span></span></div>
+              <small>Goal Vault · Next review in 30 days</small>
+            </div>
+
+            <div class="dashboard-ledger">
+              <div class="dashboard-summary-top">
+                <strong>Recent account activity</strong>
+                <span>View ledger</span>
+              </div>
+              <div class="dashboard-ledger-row">
+                <span class="status-dot credit"></span>
+                <span>Savings deposit</span>
+                <strong>+₦150,000</strong>
+              </div>
+              <div class="dashboard-ledger-row">
+                <span class="status-dot debit"></span>
+                <span>Loan repayment</span>
+                <strong>-₦98,400</strong>
+              </div>
+            </div>
+          </figure>
+
+          <div class="activity-panel">
+            <div class="activity-summary">
+              <div>
+                <span>Available savings</span>
+                <strong>₦1,240,000</strong>
+              </div>
+              <div>
+                <span>Active loan</span>
+                <strong>₦420,000</strong>
+              </div>
+            </div>
+
+            <div class="transaction-list" aria-label="Recent transactions">
+              <div class="transaction-row">
+                <span class="status-dot credit"></span>
+                <div>
+                  <strong>Savings deposit</strong>
+                  <small>Goal Vault - 12 Aug</small>
+                </div>
+                <span>+₦150,000</span>
+              </div>
+              <div class="transaction-row">
+                <span class="status-dot debit"></span>
+                <div>
+                  <strong>Loan repayment</strong>
+                  <small>Working Capital - 10 Aug</small>
+                </div>
+                <span>-₦98,400</span>
+              </div>
+              <div class="transaction-row">
+                <span class="status-dot credit"></span>
+                <div>
+                  <strong>Interest credited</strong>
+                  <small>Locked Savings - 01 Aug</small>
+                </div>
+                <span>+₦31,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section trust-section" aria-label="The Loan-AH difference">
+        <div class="trust-copy">
+          <p class="eyebrow">Why people choose us</p>
+          <h2>Transparent because every decision should be informed.</h2>
+          <p>
+            Loan-AH brings together borrowing, savings and everyday agent banking in one service experience that values clarity, accountability and practical planning.
+          </p>
+        </div>
+
+        <div class="trust-list">
+          <article>
+            <h3>Transparent projections</h3>
+            <p>Expected interest, repayment and margin are visible before commitment.</p>
+          </article>
+          <article>
+            <h3>Customer-first process</h3>
+            <p>Every decision is designed with clear review steps and accessible financial language.</p>
+          </article>
+          <article>
+            <h3>Built for scale</h3>
+            <p>Our platform supports both consumer finance and agent-based payment workflows.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Private finance services for borrowing, savings and agent banking.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

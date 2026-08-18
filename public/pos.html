@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan-AH | POS Services</title>
+    <meta
+      name="description"
+      content="Loan-AH POS services help agents conduct cash withdrawals, deposits, transfers, airtime purchases and data sales with secure, transaction-based workflows."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Loan-AH home">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>Loan-AH</strong>
+          <small>Private finance desk</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="borrow.html">Borrow</a>
+        <a href="savings.html">Savings</a>
+        <a href="pos.html">POS</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="auth.html">Open account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="section-band page-hero-inner">
+          <div>
+            <p class="eyebrow">Agent banking POS</p>
+            <h1>Serve customers with everyday cash and transfer services.</h1>
+            <p class="hero-lede">
+              Loan-AH POS gives registered agents a single place to manage withdrawals, deposits, transfers, airtime, data purchases and balance enquiries.
+            </p>
+          </div>
+          <div class="hero-cta-panel">
+            <h3>Operator overview</h3>
+            <p>Track activity, monitor commission and manage settlement balances from one accountable operating desk.</p>
+            <a class="button primary" href="auth.html">Register as agent</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band pos-layout">
+        <div class="pos-terminal">
+          <div class="pos-terminal-head">
+            <div>
+              <span class="product-kicker">Agent terminal</span>
+              <h3>Loan-AH POS</h3>
+              <small>Agent ID: LAH-00482</small>
+            </div>
+            <span class="pos-online"><i></i> Online</span>
+          </div>
+
+          <div class="pos-balance">
+            <span>Available agent balance</span>
+            <strong id="pos-balance">₦185,000</strong>
+            <small>Cash and electronic settlement balance</small>
+          </div>
+
+          <div class="pos-service-grid" role="tablist" aria-label="POS services">
+            <button class="pos-service active" type="button" data-pos-service="withdrawal" aria-selected="true"><span>↙</span>Withdrawal</button>
+            <button class="pos-service" type="button" data-pos-service="deposit" aria-selected="false"><span>↗</span>Deposit</button>
+            <button class="pos-service" type="button" data-pos-service="transfer" aria-selected="false"><span>⇄</span>Transfer</button>
+            <button class="pos-service" type="button" data-pos-service="airtime" aria-selected="false"><span>⌁</span>Airtime</button>
+            <button class="pos-service" type="button" data-pos-service="data" aria-selected="false"><span>▦</span>Data</button>
+            <button class="pos-service" type="button" data-pos-service="balance" aria-selected="false"><span>₦</span>Balance</button>
+          </div>
+
+          <form class="pos-form" id="pos-form">
+            <div class="pos-form-heading">
+              <div>
+                <span class="eyebrow" id="pos-form-kicker">Cash withdrawal</span>
+                <h3 id="pos-form-title">Withdraw cash</h3>
+              </div>
+              <span class="pos-step">1 of 1</span>
+            </div>
+
+            <label for="pos-customer">Customer phone number</label>
+            <input id="pos-customer" type="tel" inputmode="numeric" placeholder="0803 123 4567" maxlength="11" />
+
+            <div class="pos-amount-wrap">
+              <label for="pos-amount">Amount</label>
+              <div class="pos-amount-input-shell">
+                <span>₦</span>
+                <input id="pos-amount" type="number" min="100" step="100" placeholder="20,000" />
+              </div>
+            </div>
+
+            <label for="pos-network" id="pos-network-label">Network / bank</label>
+            <select id="pos-network">
+              <option value="">Select network or bank</option>
+              <option>OPay</option>
+              <option>Moniepoint</option>
+              <option>Palmpay</option>
+              <option>FirstBank</option>
+              <option>GTBank</option>
+              <option>Access Bank</option>
+            </select>
+
+            <button class="button primary" id="pos-submit" type="submit">Continue withdrawal</button>
+            <p class="disclaimer" id="pos-note">Every transaction requires customer verification and approved settlement before funds move.</p>
+          </form>
+        </div>
+
+        <aside class="pos-side-panel">
+          <div class="pos-agent-card">
+            <div class="pos-agent-top">
+              <div>
+                <span>Agent today</span>
+                <strong id="pos-today-total">₦94,500</strong>
+              </div>
+              <span class="pos-growth">+8.4%</span>
+            </div>
+            <div class="pos-mini-grid">
+              <div><span>Transactions</span><strong id="pos-tx-count">18</strong></div>
+              <div><span>Commission</span><strong id="pos-commission">₦3,120</strong></div>
+            </div>
+          </div>
+
+          <div class="pos-history-card">
+            <div class="pos-card-heading">
+              <div>
+                <span class="eyebrow">Recent activity</span>
+                <h3>POS transactions</h3>
+              </div>
+              <button class="text-button" id="pos-clear-history" type="button">Clear activity</button>
+            </div>
+            <div class="pos-history" id="pos-history" aria-live="polite">
+              <div class="pos-history-row">
+                <span class="status-dot debit"></span>
+                <div><strong>Withdrawal</strong><small>0803•••4567 · 2 mins ago</small></div>
+                <b>₦20,000</b>
+              </div>
+              <div class="pos-history-row">
+                <span class="status-dot credit"></span>
+                <div><strong>Deposit</strong><small>0816•••9912 · 18 mins ago</small></div>
+                <b>₦50,000</b>
+              </div>
+              <div class="pos-history-row">
+                <span class="status-dot credit"></span>
+                <div><strong>Transfer</strong><small>0902•••8821 · 42 mins ago</small></div>
+                <b>₦24,500</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="pos-security-note">
+            <strong>Agent controls</strong>
+            <span>PIN confirmation, customer limits, receipts and settlement workflows should be enforced by the backend in production.</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Loan-AH</span>
+      <p>Agent banking services for modern cash movement and settlement.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
