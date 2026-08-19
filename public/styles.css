@@ -1446,6 +1446,17 @@ dd {
     padding: 14px;
   }
 
+  .nav-profile-menu {
+    position: static;
+    width: 100%;
+    margin-top: 4px;
+    box-shadow: none;
+  }
+
+  .nav-cta.nav-profile-button {
+    justify-content: flex-start;
+  }
+
   .hero,
   .page-hero-inner,
   .split-section,

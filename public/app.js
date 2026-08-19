@@ -59,6 +59,8 @@ function createAccountMenu(user) {
 
   accountButton.href = "#";
   accountButton.classList.add("nav-profile-button");
+  accountButton.setAttribute("aria-expanded", "false");
+  accountButton.setAttribute("aria-haspopup", "true");
   accountButton.innerHTML = `
     <span class="nav-user-icon" aria-hidden="true">👤</span>
     <span class="nav-user-name">${firstName}</span>
@@ -123,6 +125,7 @@ navToggle?.addEventListener("click", () => {
 
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
+    if (link.classList.contains("nav-profile-button")) return;
     document.body.classList.remove("nav-open");
     navToggle?.setAttribute("aria-expanded", "false");
   });
